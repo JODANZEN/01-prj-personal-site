@@ -1,0 +1,388 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import ProjectMotif from '../components/ProjectMotif.astro';
+import { projects } from '../data/projects';
+
+const toneStyles: Record<string, string> = {
+  live: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200',
+  active: 'border-accent/40 bg-accent/10 text-accent-soft',
+  won: 'border-amber-300/40 bg-amber-300/10 text-amber-200',
+  idle: 'border-white/15 bg-white/5 text-bone-300',
+};
+
+const skillGroups = [
+  {
+    label: 'Languages & Frameworks',
+    items: ['TypeScript / JavaScript', 'Python', 'C#', 'Next.js', 'NestJS', 'Astro', 'Tailwind CSS'],
+  },
+  {
+    label: 'Data & Infrastructure',
+    items: ['PostgreSQL', 'Prisma', 'Redis / BullMQ', 'LLM APIs (Groq)', 'Git'],
+  },
+  {
+    label: 'Domain',
+    items: ['Numerical methods', 'Computational modeling', 'Physics-based problem solving'],
+  },
+  {
+    label: 'Tools',
+    items: ['Unity', 'Vercel', 'Railway', 'Clerk'],
+  },
+];
+
+const highlights = [
+  { value: 'May 2028', label: 'B.S. CS + Physics, ASU' },
+  { value: "1st place", label: 'Honeywell Devils Invent' },
+  { value: '2 active', label: 'startup-track projects' },
+];
+---
+
+<BaseLayout>
+  <Nav />
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section
+      id="top"
+      class="relative flex min-h-[92vh] items-center overflow-hidden pt-28"
+    >
+      <!-- Animated gradient mesh background -->
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div
+          class="absolute left-[-10%] top-[-10%] h-[42rem] w-[42rem] rounded-full bg-[radial-gradient(circle,rgba(214,164,92,0.16),transparent_62%)] blur-2xl animate-gradient-drift"
+        >
+        </div>
+        <div
+          class="absolute right-[-14%] top-[8%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(200,100,58,0.13),transparent_60%)] blur-2xl animate-gradient-drift-2"
+        >
+        </div>
+        <div
+          class="absolute bottom-[-18%] left-[30%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(120,110,180,0.10),transparent_60%)] blur-2xl animate-gradient-drift"
+        >
+        </div>
+      </div>
+
+      <div class="mx-auto w-full max-w-content px-6 sm:px-8">
+        <p class="eyebrow reveal">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+          Computer Science &amp; Physics · Arizona State University
+        </p>
+
+        <h1
+          class="reveal mt-6 font-serif text-[clamp(2.75rem,9vw,7rem)] font-[500] leading-[0.95] tracking-tightest text-bone-50"
+          style="--reveal-delay: 80ms"
+        >
+          Jose Sanchez
+        </h1>
+
+        <p
+          class="reveal mt-8 max-w-2xl text-lg leading-relaxed text-bone-300 sm:text-xl"
+          style="--reveal-delay: 160ms"
+        >
+          A builder and researcher working across software, physics, and
+          product. I ship fast — currently building
+          <span class="text-bone-100">PropTech</span> and
+          <span class="text-bone-100">AI tooling</span> while doing
+          <span class="text-bone-100">computational physics research</span>.
+        </p>
+
+        <div
+          class="reveal mt-10 flex flex-wrap items-center gap-4"
+          style="--reveal-delay: 240ms"
+        >
+          <a
+            href="#work"
+            class="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink-950 transition-transform hover:-translate-y-0.5"
+          >
+            View selected work
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="transition-transform group-hover:translate-x-0.5">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-bone-100 transition-colors hover:border-white/30 hover:bg-white/5"
+          >
+            Get in touch
+          </a>
+        </div>
+
+        <dl
+          class="reveal mt-16 grid max-w-2xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02] sm:grid-cols-3"
+          style="--reveal-delay: 320ms"
+        >
+          {highlights.map((h) => (
+            <div class="bg-ink-900/40 px-5 py-6">
+              <dt class="font-serif text-2xl text-bone-50">{h.value}</dt>
+              <dd class="mt-1 text-sm text-bone-500">{h.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="mx-auto max-w-content scroll-mt-24 px-6 py-24 sm:px-8 sm:py-32">
+      <div class="grid gap-12 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <p class="eyebrow reveal">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>About
+          </p>
+          <h2 class="reveal mt-5 text-3xl leading-tight text-bone-50 sm:text-4xl" style="--reveal-delay: 60ms">
+            Engineering breadth, from first principles to shipped product.
+          </h2>
+        </div>
+
+        <div class="space-y-6 text-lg leading-relaxed text-bone-300 md:col-span-7 md:col-start-6">
+          <p class="reveal">
+            I'm double majoring in <span class="text-bone-100">Computer Science &amp; Physics</span>
+            at Arizona State University, graduating May 2028 — Dean's List, and
+            a Provost's Merit Scholar.
+          </p>
+          <p class="reveal" style="--reveal-delay: 60ms">
+            I work as a <span class="text-bone-100">Studio Associate at NextLab (ASU)</span>
+            building in Unity and C#, and I took
+            <span class="text-bone-100">1st place at Honeywell's Devils Invent hackathon</span>.
+          </p>
+          <p class="reveal" style="--reveal-delay: 120ms">
+            Mostly, I build end-to-end products solo — from backend
+            architecture to frontend polish — and I'm currently running two
+            active startup-track projects alongside my research.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="experience" class="mx-auto max-w-content scroll-mt-24 px-6 py-24 sm:px-8 sm:py-32">
+      <p class="eyebrow reveal">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Experience
+      </p>
+      <h2 class="reveal mt-5 max-w-2xl text-3xl text-bone-50 sm:text-4xl" style="--reveal-delay: 60ms">
+        Where I've put this to work for other teams.
+      </h2>
+
+      <div class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.02] md:grid-cols-2">
+        <div class="reveal bg-ink-900/40 p-8 sm:p-10">
+          <div class="flex items-center gap-3">
+            <span class="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent-soft">NextLab (ASU) · Ongoing</span>
+          </div>
+          <h3 class="mt-5 text-xl text-bone-50">Studio Associate</h3>
+          <p class="mt-3 leading-relaxed text-bone-300">
+            Building <span class="text-bone-100">Futurescape</span>, a
+            Unity-based career-exploration game for students — implementing
+            and polishing interactive minigames that teach real-world career
+            paths.
+          </p>
+        </div>
+
+        <div class="reveal bg-ink-900/40 p-8 sm:p-10" style="--reveal-delay: 80ms">
+          <div class="flex items-center gap-3">
+            <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-bone-300">Wind Consulting · Ongoing</span>
+          </div>
+          <h3 class="mt-5 text-xl text-bone-50">Frontend Developer</h3>
+          <p class="mt-3 leading-relaxed text-bone-300">
+            Building and shipping client-facing dashboards for a consulting
+            engagement — from data visualization to production deployment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WORK ===================== -->
+    <section id="work" class="scroll-mt-24 border-y border-white/[0.06] bg-ink-900/30">
+      <div class="mx-auto max-w-content px-6 py-24 sm:px-8 sm:py-32">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow reveal">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Selected Work
+            </p>
+            <h2 class="reveal mt-5 text-3xl text-bone-50 sm:text-4xl" style="--reveal-delay: 60ms">
+              Things I've built.
+            </h2>
+          </div>
+          <p class="reveal max-w-sm text-sm text-bone-500" style="--reveal-delay: 120ms">
+            Products across PropTech, AI, aerospace, media, and education —
+            most designed and built end-to-end.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-2">
+          {projects.map((p, i) => (
+            <article
+              class="reveal group relative flex flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800/40 p-2 transition-colors hover:border-accent/25"
+              style={`--reveal-delay: ${(i % 2) * 80}ms`}
+            >
+              <!-- TODO: replace this abstract motif panel with a real screenshot at public/images/{project}-screenshot.png -->
+              <div
+                class="relative aspect-[16/9] overflow-hidden rounded-[1.35rem] border border-white/[0.06] bg-[radial-gradient(120%_120%_at_20%_0%,rgba(214,164,92,0.12),transparent_55%),radial-gradient(120%_120%_at_100%_100%,rgba(200,100,58,0.10),transparent_50%)]"
+              >
+                <div class="absolute inset-0 grid place-items-center p-10 opacity-90 transition-transform duration-500 group-hover:scale-[1.04]">
+                  <ProjectMotif motif={p.motif} class="max-h-40" />
+                </div>
+                <span
+                  class={`absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${toneStyles[p.statusTone]}`}
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+                  {p.status}
+                </span>
+              </div>
+
+              <div class="flex flex-1 flex-col px-5 pb-6 pt-6">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="font-serif text-2xl text-bone-50">{p.name}</h3>
+                  <span class="text-xs font-medium uppercase tracking-wider text-accent-soft/80">
+                    {p.tag}
+                  </span>
+                </div>
+                <p class="mt-3 text-[15px] leading-relaxed text-bone-300">
+                  {p.blurb}
+                </p>
+                {p.stack && (
+                  <p class="mt-5 border-t border-white/[0.06] pt-4 text-xs leading-relaxed text-bone-500">
+                    {p.stack}
+                  </p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESEARCH ===================== -->
+    <section id="research" class="mx-auto max-w-content scroll-mt-24 px-6 py-24 sm:px-8 sm:py-32">
+      <p class="eyebrow reveal">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Research
+      </p>
+      <h2 class="reveal mt-5 max-w-2xl text-3xl text-bone-50 sm:text-4xl" style="--reveal-delay: 60ms">
+        Where control theory, learning, and physics meet.
+      </h2>
+
+      <div class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.02] md:grid-cols-2 lg:grid-cols-3">
+        <div class="reveal bg-ink-900/40 p-8 sm:p-10">
+          <div class="flex items-center gap-3">
+            <span class="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent-soft">altREU · 2026</span>
+          </div>
+          <h3 class="mt-5 text-xl text-bone-50">Hybrid drone navigation</h3>
+          <p class="mt-3 leading-relaxed text-bone-300">
+            A remote research fellowship on hybrid drone navigation —
+            combining classical control methods with deep reinforcement
+            learning switching logic to decide when each approach takes over.
+          </p>
+        </div>
+
+        <div class="reveal bg-ink-900/40 p-8 sm:p-10" style="--reveal-delay: 80ms">
+          <div class="flex items-center gap-3">
+            <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-bone-300">Condensed Matter</span>
+          </div>
+          <h3 class="mt-5 text-xl text-bone-50">Altermagnetism &amp; RKKY interactions</h3>
+          <p class="mt-3 leading-relaxed text-bone-300">
+            Analyzing RKKY interaction data across altermagnetic structures —
+            studying minima, maxima, and sign crossings to understand which
+            magnetic coupling mechanism dominates at different length scales.
+          </p>
+        </div>
+
+        <div class="reveal bg-ink-900/40 p-8 sm:p-10" style="--reveal-delay: 160ms">
+          <div class="flex items-center gap-3">
+            <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-bone-300">Computational Physics</span>
+          </div>
+          <h3 class="mt-5 text-xl text-bone-50">Quantum Monte Carlo &amp; HPC</h3>
+          <p class="mt-3 leading-relaxed text-bone-300">
+            Ongoing interest and coursework in computational physics —
+            Quantum Monte Carlo methods and high-performance computing for
+            large-scale numerical simulation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" class="scroll-mt-24 border-y border-white/[0.06] bg-ink-900/30">
+      <div class="mx-auto max-w-content px-6 py-24 sm:px-8 sm:py-32">
+        <div class="grid gap-12 md:grid-cols-12">
+          <div class="md:col-span-4">
+            <p class="eyebrow reveal">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Skills
+            </p>
+            <h2 class="reveal mt-5 text-3xl text-bone-50 sm:text-4xl" style="--reveal-delay: 60ms">
+              A full-stack, cross-domain toolkit.
+            </h2>
+          </div>
+
+          <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2 md:col-span-8">
+            {skillGroups.map((g, i) => (
+              <div class="reveal" style={`--reveal-delay: ${(i % 2) * 80}ms`}>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-accent-soft/90">
+                  {g.label}
+                </h3>
+                <ul class="mt-4 flex flex-wrap gap-2">
+                  {g.items.map((item) => (
+                    <li class="rounded-full border border-white/[0.09] bg-white/[0.03] px-3.5 py-1.5 text-sm text-bone-200">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="relative scroll-mt-24 overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(214,164,92,0.12),transparent_60%)] blur-2xl"></div>
+      </div>
+
+      <div class="mx-auto max-w-content px-6 py-28 text-center sm:px-8 sm:py-36">
+        <p class="eyebrow reveal justify-center">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Contact
+        </p>
+        <h2 class="reveal mx-auto mt-6 max-w-3xl text-4xl leading-tight text-bone-50 sm:text-5xl" style="--reveal-delay: 60ms">
+          Building something ambitious? Let's talk.
+        </h2>
+        <p class="reveal mx-auto mt-6 max-w-xl text-lg text-bone-300" style="--reveal-delay: 120ms">
+          Open to research, engineering, and product collaborations. The
+          fastest way to reach me is email.
+        </p>
+
+        <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-4" style="--reveal-delay: 180ms">
+          <a
+            href="mailto:jdsn2101@gmail.com"
+            class="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-ink-950 transition-transform hover:-translate-y-0.5"
+          >
+            jdsn2101@gmail.com
+          </a>
+          <a
+            href="https://github.com/JODANZEN"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-bone-100 transition-colors hover:border-white/30 hover:bg-white/5"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/josedsanchezn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-bone-100 transition-colors hover:border-white/30 hover:bg-white/5"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-white/[0.06]">
+    <div class="mx-auto flex max-w-content flex-col items-center justify-between gap-4 px-6 py-10 text-sm text-bone-500 sm:flex-row sm:px-8">
+      <p class="font-serif text-base text-bone-300">Jose Sanchez</p>
+      <p>Computer Science &amp; Physics · Arizona State University</p>
+      <p>&copy; {new Date().getFullYear()} · Built with Astro</p>
+    </div>
+  </footer>
+</BaseLayout>

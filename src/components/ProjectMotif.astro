@@ -1,0 +1,84 @@
+---
+// Consistent line-icon motif system for project cards.
+// Same stroke weight (1.5), same accent palette, viewBox 0 0 200 200.
+export interface Props {
+  motif: 'grid' | 'spiral' | 'blueprint' | 'signal' | 'cyrillic';
+  class?: string;
+}
+const { motif, class: className = '' } = Astro.props;
+const s = 'stroke-current fill-none';
+---
+
+<svg
+  viewBox="0 0 200 200"
+  role="img"
+  aria-hidden="true"
+  class={`h-full w-full text-accent-soft/80 ${className}`}
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {motif === 'grid' && (
+    <g class={s}>
+      {/* PropTech: stacked building / unit grid */}
+      <rect x="46" y="70" width="46" height="90" />
+      <rect x="108" y="46" width="46" height="114" />
+      <line x1="46" y1="94" x2="92" y2="94" />
+      <line x1="46" y1="118" x2="92" y2="118" />
+      <line x1="46" y1="142" x2="92" y2="142" />
+      <line x1="108" y1="70" x2="154" y2="70" />
+      <line x1="108" y1="94" x2="154" y2="94" />
+      <line x1="108" y1="118" x2="154" y2="118" />
+      <line x1="108" y1="142" x2="154" y2="142" />
+      <line x1="34" y1="160" x2="166" y2="160" />
+      <circle cx="131" cy="55" r="2.5" class="fill-current stroke-none" />
+    </g>
+  )}
+
+  {motif === 'spiral' && (
+    <g class={s}>
+      {/* Depth / rabbit-hole: concentric spiral inward */}
+      <path d="M100 30 A70 70 0 1 1 30 100 A62 62 0 1 0 158 100 A54 54 0 1 1 46 100 A46 46 0 1 0 138 100 A38 38 0 1 1 62 100 A30 30 0 1 0 118 100" />
+      <circle cx="100" cy="100" r="4" class="fill-current stroke-none" />
+    </g>
+  )}
+
+  {motif === 'blueprint' && (
+    <g class={s}>
+      {/* Aerospace / tolerance: technical dimension callout */}
+      <rect x="52" y="60" width="96" height="60" rx="6" />
+      <line x1="52" y1="140" x2="148" y2="140" />
+      <line x1="52" y1="132" x2="52" y2="148" />
+      <line x1="148" y1="132" x2="148" y2="148" />
+      <circle cx="80" cy="90" r="12" />
+      <circle cx="120" cy="90" r="12" />
+      <line x1="150" y1="60" x2="150" y2="120" stroke-dasharray="3 5" />
+      <path d="M62 44 l6 8 l6 -8" />
+    </g>
+  )}
+
+  {motif === 'signal' && (
+    <g class={s}>
+      {/* Broadcast / pipeline: radiating signal + flow nodes */}
+      <circle cx="100" cy="120" r="6" class="fill-current stroke-none" />
+      <path d="M78 120 a22 22 0 0 1 44 0" />
+      <path d="M62 120 a38 38 0 0 1 76 0" />
+      <path d="M46 120 a54 54 0 0 1 108 0" />
+      <line x1="100" y1="120" x2="100" y2="158" />
+      <circle cx="70" cy="158" r="3.5" />
+      <circle cx="100" cy="158" r="3.5" />
+      <circle cx="130" cy="158" r="3.5" />
+      <line x1="70" y1="158" x2="130" y2="158" />
+    </g>
+  )}
+
+  {motif === 'cyrillic' && (
+    <g class={s}>
+      {/* Language: stylized Cyrillic Я inside a token frame */}
+      <rect x="50" y="46" width="100" height="108" rx="10" />
+      <path d="M118 72 h-16 a13 13 0 0 0 0 26 h16 M118 72 v62 M118 98 l-20 36" />
+      <circle cx="72" cy="66" r="2.5" class="fill-current stroke-none" />
+      <circle cx="72" cy="134" r="2.5" class="fill-current stroke-none" />
+    </g>
+  )}
+</svg>
