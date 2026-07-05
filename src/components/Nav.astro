@@ -1,0 +1,165 @@
+---
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#work', label: 'Work' },
+  { href: '#research', label: 'Research' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header
+  id="site-nav"
+  class="fixed inset-x-0 top-0 z-40 transition-all duration-300 ease-out"
+  data-nav
+>
+  <nav
+    class="mx-auto flex max-w-content items-center justify-between px-6 py-5 transition-all duration-300 ease-out sm:px-8"
+    aria-label="Primary"
+  >
+    <a
+      href="#top"
+      class="group flex items-center gap-2.5 font-serif text-lg tracking-tight text-bone-50"
+    >
+      <span
+        class="grid h-8 w-8 place-items-center rounded-full border border-accent/40 text-sm font-semibold text-accent-soft transition-colors group-hover:border-accent"
+        >JS</span
+      >
+      <span class="hidden sm:inline">Jose Sanchez</span>
+    </a>
+
+    <ul class="hidden items-center gap-8 md:flex">
+      {links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            data-navlink
+            class="text-sm font-medium text-bone-300 transition-colors hover:text-bone-50 link-underline"
+            >{l.label}</a
+          >
+        </li>
+      ))}
+      <li>
+        <a
+          href="#contact"
+          class="rounded-full border border-accent/50 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent-soft transition-colors hover:bg-accent hover:text-ink-950"
+          >Get in touch</a
+        >
+      </li>
+    </ul>
+
+    <button
+      type="button"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-bone-100 md:hidden"
+    >
+      <span class="sr-only">Toggle menu</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="4" y1="8" x2="20" y2="8" data-bar-top></line>
+        <line x1="4" y1="16" x2="20" y2="16" data-bar-bottom></line>
+      </svg>
+    </button>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    data-mobile-menu
+    hidden
+    class="mx-4 mb-2 overflow-hidden rounded-2xl border border-white/10 bg-ink-900/95 backdrop-blur md:hidden"
+  >
+    <ul class="flex flex-col p-2">
+      {links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            data-mobile-link
+            class="block rounded-xl px-4 py-3 text-base font-medium text-bone-200 hover:bg-white/5 hover:text-bone-50"
+            >{l.label}</a
+          >
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector('[data-nav]');
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.querySelector('[data-mobile-menu]');
+  const barTop = document.querySelector('[data-bar-top]');
+  const barBottom = document.querySelector('[data-bar-bottom]');
+
+  // Sticky shrink + backdrop on scroll
+  const onScroll = () => {
+    if (!nav) return;
+    if (window.scrollY > 24) {
+      nav.classList.add('nav-scrolled');
+    } else {
+      nav.classList.remove('nav-scrolled');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const closeMenu = () => {
+    if (!menu || !toggle) return;
+    menu.setAttribute('hidden', '');
+    toggle.setAttribute('aria-expanded', 'false');
+    barTop?.setAttribute('transform', '');
+    barBottom?.setAttribute('transform', '');
+  };
+  toggle?.addEventListener('click', () => {
+    if (!menu) return;
+    const isOpen = !menu.hasAttribute('hidden');
+    if (isOpen) {
+      closeMenu();
+    } else {
+      menu.removeAttribute('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+  document.querySelectorAll('[data-mobile-link]').forEach((l) =>
+    l.addEventListener('click', closeMenu)
+  );
+
+  // Scroll-spy nav highlighting
+  const navlinks = Array.from(document.querySelectorAll('[data-navlink]'));
+  const sections = navlinks
+    .map((l) => document.querySelector(l.getAttribute('href') || ''))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const id = '#' + e.target.id;
+            navlinks.forEach((l) =>
+              l.classList.toggle('nav-active', l.getAttribute('href') === id)
+            );
+          }
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
+</script>
+
+<style>
+  :global([data-nav].nav-scrolled nav) {
+    @apply py-3;
+  }
+  :global([data-nav].nav-scrolled) {
+    @apply border-b border-white/[0.06] bg-ink-950/80 backdrop-blur-md;
+  }
+  :global([data-navlink].nav-active) {
+    @apply text-bone-50;
+  }
+  :global([data-navlink].nav-active::after) {
+    width: 100%;
+  }
+</style>
